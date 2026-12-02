@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "wynout.barhide",
   "name": "Hide Bar",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "author": "wynout",
   "license": "MIT",
   "description": "Show or hide bars and left, center, and right zones per monitor, with auto-hide controls.",
