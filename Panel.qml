@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "./singles" as BH
 import "Model.js" as Model
@@ -41,7 +42,7 @@ Panel {
 
   // The theme's `muted` role can be too low-contrast on a popup. Use the
   // dedicated popup text role for secondary labels; it still follows themes.
-  readonly property color secondaryTextColor: Color.popups.text
+  readonly property color secondaryTextColor: Commons.Color.popups.text
 
   function captureScreen(screen) {
     return {
@@ -172,10 +173,10 @@ Panel {
     implicitHeight: rowLayout.implicitHeight + Style.space(12)
     radius: Style.cornerRadius
 
-    color: Style.controlFill(false, hot, root.barForeground, Color.accent)
+    color: Style.controlFill(false, hot, root.barForeground, Commons.Color.accent)
     borderSpec: Border.controlSpec(
       rowRoot.onBar ? "selected" : (hot ? "hover-cursor" : "normal"),
-      root.barForeground, Color.accent)
+      root.barForeground, Commons.Color.accent)
     Behavior on color { ColorAnimation { duration: 100 } }
 
     Row {
@@ -204,7 +205,7 @@ Panel {
           radius: Style.space(3)
           border.width: 1
           border.color: rowRoot.onBar
-            ? Color.accent : Qt.darker(root.barForeground, 1.3)
+            ? Commons.Color.accent : Qt.darker(root.barForeground, 1.3)
           Behavior on border.color { ColorAnimation { duration: 120 } }
         }
 
@@ -223,7 +224,7 @@ Panel {
           width: vert ? Style.space(3) : parent.width - anchors.margins * 2
           height: vert ? parent.height - anchors.margins * 2 : Style.space(3)
           radius: Style.space(1)
-          color: rowRoot.onBar ? Color.accent : Qt.darker(root.barForeground, 1.4)
+          color: rowRoot.onBar ? Commons.Color.accent : Qt.darker(root.barForeground, 1.4)
           opacity: rowRoot.onBar ? 1.0 : 0.4
           Behavior on color { ColorAnimation { duration: 120 } }
         }
@@ -427,8 +428,8 @@ Panel {
     width: parent.width
     implicitHeight: unresolvedLayout.implicitHeight + Style.space(10)
     radius: Style.cornerRadius
-    color: Style.normalFillFor(root.barForeground, Color.accent)
-    borderSpec: Border.withWidth(Border.flat(Color.urgent, 0), "0 0 0 2")
+    color: Style.normalFillFor(root.barForeground, Commons.Color.accent)
+    borderSpec: Border.withWidth(Border.flat(Commons.Color.urgent, 0), "0 0 0 2")
 
     Row {
       id: unresolvedLayout
@@ -460,7 +461,7 @@ Panel {
         iconText: "\uDB80\uDD59"
         tooltipText: "forget"
         foreground: root.secondaryTextColor
-        hoverColor: Color.urgent
+        hoverColor: Commons.Color.urgent
         fontFamily: root.bar ? root.bar.fontFamily : Style.font.family
         onClicked: root.forgetRef(unresolvedRoot.modelData)
       }
@@ -476,7 +477,7 @@ Panel {
     focusTarget: keyCatcher
     contentWidth: panel.fittedContentWidth(Style.space(640))
     contentHeight: panel.fittedContentHeight(contentColumn.implicitHeight)
-    borderSpec: Border.flat(Color.accent, Math.max(1, Style.space(1)))
+    borderSpec: Border.flat(Commons.Color.accent, Math.max(1, Style.space(1)))
 
     PanelKeyCatcher {
       id: keyCatcher
@@ -520,7 +521,7 @@ Panel {
                 iconText: root.showOptions ? "\uDB81\uDC11" : "\uDB81\uDC93"
                 tooltipText: root.showOptions ? "back to screens" : "options"
                 foreground: root.secondaryTextColor
-                hoverColor: Color.accent
+                hoverColor: Commons.Color.accent
                 fontFamily: root.bar ? root.bar.fontFamily : Style.font.family
                 onClicked: root.showOptions = !root.showOptions
               }
@@ -633,7 +634,7 @@ Panel {
           text: root.selectedRefs.length
             ? "Bar on: " + root.selectedRefs.map(Model.refLabel).join(", ")
             : "Nothing hidden - bar on every screen."
-          color: Color.foreground
+          color: Commons.Color.foreground
           font.family: root.bar ? root.bar.fontFamily : Style.font.family
           font.pixelSize: Style.font.caption
           wrapMode: Text.WordWrap
@@ -671,8 +672,8 @@ Panel {
             width: parent.width
             implicitHeight: badgeRowLayout.implicitHeight + Style.space(12)
             radius: Style.cornerRadius
-            color: Style.controlFill(false, badgeMouse.containsMouse, root.barForeground, Color.accent)
-            borderSpec: Border.controlSpec(badgeMouse.containsMouse ? "hover-cursor" : "normal", root.barForeground, Color.accent)
+            color: Style.controlFill(false, badgeMouse.containsMouse, root.barForeground, Commons.Color.accent)
+            borderSpec: Border.controlSpec(badgeMouse.containsMouse ? "hover-cursor" : "normal", root.barForeground, Commons.Color.accent)
             Behavior on color { ColorAnimation { duration: 100 } }
 
             Row {
@@ -745,8 +746,8 @@ Panel {
             // Same card treatment as the count-badge row: normal border at
             // rest, hover-cursor border under the mouse. Palette follows
             // the bar foreground like the row above it.
-            color: Style.controlFill(false, glyphCardHover.containsMouse, root.barForeground, Color.accent)
-            borderSpec: Border.controlSpec(glyphCardHover.containsMouse ? "hover-cursor" : "normal", root.barForeground, Color.accent)
+            color: Style.controlFill(false, glyphCardHover.containsMouse, root.barForeground, Commons.Color.accent)
+            borderSpec: Border.controlSpec(glyphCardHover.containsMouse ? "hover-cursor" : "normal", root.barForeground, Commons.Color.accent)
             Behavior on color { ColorAnimation { duration: 100 } }
 
             MouseArea {
